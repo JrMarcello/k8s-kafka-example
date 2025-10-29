@@ -1,3 +1,11 @@
+# Keep the image clean from local-only artifacts
 node_modules
 dist
-npm-debug.log
+npm-debug.log*
+*.log
+.env
+.env.*
+.git
+.gitignore
+Dockerfile
+.dockerignore
