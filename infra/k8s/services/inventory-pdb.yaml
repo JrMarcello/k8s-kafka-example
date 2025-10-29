@@ -1,3 +1,4 @@
+# PodDisruptionBudget limita indisponibilidade durante intervenções planejadas.
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:

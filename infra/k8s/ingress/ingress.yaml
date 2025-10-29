@@ -1,3 +1,4 @@
+# Ingress roteia os domínios locais para os Services internos via NGINX.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:

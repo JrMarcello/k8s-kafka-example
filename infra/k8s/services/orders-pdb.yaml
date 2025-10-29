@@ -1,3 +1,4 @@
+# PodDisruptionBudget limita quantos pods podem sair durante manutenções.
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:

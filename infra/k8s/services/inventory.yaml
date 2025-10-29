@@ -1,3 +1,4 @@
+# Deployment gerencia as réplicas do inventory-service e garante disponibilidade.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -56,6 +57,7 @@ spec:
             initialDelaySeconds: 5
             periodSeconds: 10
 ---
+# Service interno oferece endpoint estável para consultas ao estoque.
 apiVersion: v1
 kind: Service
 metadata:

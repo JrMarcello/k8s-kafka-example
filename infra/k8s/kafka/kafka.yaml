@@ -12,7 +12,7 @@ spec:
     - name: kafka
       port: 9092
       targetPort: 9092
----
+# StatefulSet mantém identidade estável para o broker Kafka e seu armazenamento.
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
@@ -60,6 +60,7 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /bitnami/kafka
+# Gera um volume persistente próprio para armazenar os logs do broker.
   volumeClaimTemplates:
     - metadata:
         name: data
@@ -67,5 +68,4 @@ spec:
         accessModes: ["ReadWriteOnce"]
         resources:
           requests:
-            # Persistência mínima para logs, adequada a exercícios locais.
             storage: 128Mi

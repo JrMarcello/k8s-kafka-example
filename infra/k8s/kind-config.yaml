@@ -1,6 +1,7 @@
 # Define a topologia do cluster Kind usado no laboratório.
 kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
+# nodes define os papéis (control-plane/worker) de cada membro do cluster Kind.
 nodes:
   # Control-plane responsavel pelo plano de controle e RBAC
   - role: control-plane
