@@ -22,7 +22,6 @@ infra/
     kafka/                # Kafka Service + StatefulSet (KRaft)
     services/             # Deployments & Services for both microservices
     ingress/              # Ingress rules for the HTTP endpoints
-STUDY_GUIDE.md            # Step-by-step study guide (detailed)
 README.md                 # Quick start (this file)
 ```
 
@@ -129,4 +128,4 @@ curl http://inventory.localtest.me:8080/inventory/ABC123
 kind delete cluster --name study-lab
 ```
 
-Refer to `STUDY_GUIDE.md` for a more detailed, step-by-step exploration that includes HPA experiments, chaos scenarios, and observability extensions.
+Explore variações: ajuste réplicas, habilite HPA, injete falhas ou adicione observabilidade usando os comandos de exemplo acima como ponto de partida.
