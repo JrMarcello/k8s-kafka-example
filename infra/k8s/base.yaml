@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: study-lab
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: mongo-secret
+  namespace: study-lab
+type: Opaque
+stringData:
+  mongo-uri: mongodb://mongo-0.mongo.study-lab.svc.cluster.local:27017,mongo-1.mongo.study-lab.svc.cluster.local:27017,mongo-2.mongo.study-lab.svc.cluster.local:27017/orders?replicaSet=rs0
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: services-config
+  namespace: study-lab
+data:
+  kafka-brokers: kafka.study-lab.svc.cluster.local:9092
+  kafka-topic: orders.created
