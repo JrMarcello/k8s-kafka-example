@@ -5,7 +5,6 @@ metadata:
   name: kafka
   namespace: study-lab
 spec:
-  # Seleciona os pods etiquetados como app=kafka para receber o tráfego.
   selector:
     app: kafka
   ports:
