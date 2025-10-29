@@ -69,5 +69,4 @@ spec:
     app: orders-service
   ports:
     - port: 80
-      # Direciona o tráfego para a porta HTTP exposta dentro do contêiner.
       targetPort: 3000

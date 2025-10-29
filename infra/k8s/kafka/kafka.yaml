@@ -18,7 +18,6 @@ metadata:
   name: kafka
   namespace: study-lab
 spec:
-  # Usa o Service anterior como ponto estável para o StatefulSet.
   serviceName: kafka
   # Apenas um broker é suficiente para o laboratório; ampliar aumenta tolerância a falhas.
   replicas: 1

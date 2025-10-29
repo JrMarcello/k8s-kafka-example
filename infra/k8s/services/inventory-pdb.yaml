@@ -1,13 +1,12 @@
-# PodDisruptionBudget limita indisponibilidade durante intervenções planejadas.
+# PodDisruptionBudget limita indisponibilidade durante manutenções.
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: inventory-service-pdb
   namespace: study-lab
 spec:
-  # Protege o serviço de ficar indisponível em manutenções controladas.
+  # Mantém ao menos duas réplicas ativas durante drains ou atualizações planejadas.
   minAvailable: 2
   selector:
-    # Vincula o PDB apenas aos pods etiquetados como inventory-service.
     matchLabels:
       app: inventory-service

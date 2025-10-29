@@ -11,7 +11,6 @@ metadata:
   name: mongo-secret
   namespace: study-lab
 type: Opaque
-# stringData permite informar valores legíveis e o servidor converte para base64 na criação.
 stringData:
   mongo-uri: mongodb://mongo-0.mongo.study-lab.svc.cluster.local:27017,mongo-1.mongo.study-lab.svc.cluster.local:27017,mongo-2.mongo.study-lab.svc.cluster.local:27017/orders?replicaSet=rs0
 ---
@@ -22,7 +21,5 @@ metadata:
   name: services-config
   namespace: study-lab
 data:
-  # Lista de brokers resolvidos via DNS interno do cluster.
   kafka-brokers: kafka.study-lab.svc.cluster.local:9092
-  # Nome do tópico usado para os eventos de pedido → atualização de estoque.
   kafka-topic: orders.created
