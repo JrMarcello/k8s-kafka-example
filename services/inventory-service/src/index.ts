@@ -16,7 +16,7 @@ async function main() {
 
   app.get('/inventory/:sku', async (req, res) => {
     const doc = await Inventory.findOne({ sku: req.params.sku });
-    res.json({ sku: req.params.sku, quantity: doc?.quantity ?? 0 });
+    res.json({ sku: doc?.sku, quantity: doc?.quantity ?? 0 });
   });
 
   app.get('/health', (_req, res) => res.json({ status: 'ok' }));
