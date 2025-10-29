@@ -12,6 +12,7 @@ spec:
   ports:
     - port: 27017
       name: mongo
+---
 # StatefulSet cria pods com identidade estável para a replica set MongoDB.
 apiVersion: apps/v1
 kind: StatefulSet

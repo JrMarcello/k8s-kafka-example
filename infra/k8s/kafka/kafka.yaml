@@ -11,6 +11,7 @@ spec:
     - name: kafka
       port: 9092
       targetPort: 9092
+---
 # StatefulSet mantém identidade estável para o broker Kafka e seu armazenamento.
 apiVersion: apps/v1
 kind: StatefulSet
@@ -31,7 +32,7 @@ spec:
     spec:
       containers:
         - name: kafka
-          image: bitnami/kafka:3.6
+          image: apache/kafka:3.7.0
           ports:
             - containerPort: 9092
               name: client
@@ -48,16 +49,30 @@ spec:
             - name: KAFKA_CFG_CONTROLLER_LISTENER_NAMES
               value: CONTROLLER
             - name: KAFKA_CFG_LISTENERS
-              value: PLAINTEXT://:9092,CONTROLLER://:9093
+              value: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
             - name: KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP
               value: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
             - name: KAFKA_CFG_ADVERTISED_LISTENERS
               value: PLAINTEXT://kafka.study-lab.svc.cluster.local:9092
-            - name: KAFKA_ENABLE_KRAFT
-              value: "yes"
+            - name: KAFKA_CFG_INTER_BROKER_LISTENER_NAME
+              value: PLAINTEXT
+            - name: KAFKA_CFG_LOG_DIRS
+              value: /var/lib/kafka/data
+            - name: KAFKA_KRAFT_CLUSTER_ID
+              value: "W0vXb6vQTQ26hEOuS8W9PQ"
+            - name: KAFKA_CFG_AUTO_CREATE_TOPICS_ENABLE
+              value: "true"
+          command: ["/bin/bash","-c"]
+          args:
+            - |
+              set -e
+              if [ ! -f /var/lib/kafka/data/meta.properties ]; then
+                /opt/kafka/bin/kafka-storage.sh format --ignore-formatted --cluster-id "${KAFKA_KRAFT_CLUSTER_ID}" --config /opt/kafka/config/kraft/server.properties
+              fi
+              exec /opt/kafka/bin/kafka-server-start.sh /opt/kafka/config/kraft/server.properties
           volumeMounts:
             - name: data
-              mountPath: /bitnami/kafka
+              mountPath: /var/lib/kafka/data
 # Gera um volume persistente próprio para armazenar os logs do broker.
   volumeClaimTemplates:
     - metadata:
