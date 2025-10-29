@@ -4,6 +4,7 @@ metadata:
   name: orders-service
   namespace: study-lab
 spec:
+  # Três réplicas distribuem o backend entre os nós para alta disponibilidade.
   replicas: 3
   selector:
     matchLabels:
@@ -13,6 +14,7 @@ spec:
       labels:
         app: orders-service
     spec:
+      # Garante que apenas um pod ocupe cada nó, evitando hotspots.
       topologySpreadConstraints:
         - maxSkew: 1
           topologyKey: kubernetes.io/hostname
@@ -25,6 +27,7 @@ spec:
           image: orders-service:local
           imagePullPolicy: IfNotPresent
           env:
+            # Variáveis plugadas em ConfigMap/Secret para não fixar valores na imagem.
             - name: PORT
               value: "3000"
             - name: KAFKA_TOPIC
@@ -58,6 +61,7 @@ metadata:
   name: orders-service
   namespace: study-lab
 spec:
+  # Service ClusterIP expõe o deployment internamente para ingress e outros pods.
   selector:
     app: orders-service
   ports:

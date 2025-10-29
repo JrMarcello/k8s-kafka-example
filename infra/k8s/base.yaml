@@ -1,9 +1,11 @@
+# Namespace agrupa todos os recursos do laboratório em um escopo lógico isolado.
 apiVersion: v1
 kind: Namespace
 metadata:
   name: study-lab
 ---
 apiVersion: v1
+# Secret guarda a string de conexão da replica set Mongo; mantém credenciais fora do código.
 kind: Secret
 metadata:
   name: mongo-secret
@@ -13,6 +15,7 @@ stringData:
   mongo-uri: mongodb://mongo-0.mongo.study-lab.svc.cluster.local:27017,mongo-1.mongo.study-lab.svc.cluster.local:27017,mongo-2.mongo.study-lab.svc.cluster.local:27017/orders?replicaSet=rs0
 ---
 apiVersion: v1
+# ConfigMap centraliza variáveis compartilhadas pelos microserviços (Kafka e tópico padrão).
 kind: ConfigMap
 metadata:
   name: services-config

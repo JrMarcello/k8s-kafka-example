@@ -4,6 +4,7 @@ metadata:
   name: inventory-service
   namespace: study-lab
 spec:
+  # Réplicas múltiplas evitam downtime quando um pod é reiniciado ou substituído.
   replicas: 3
   selector:
     matchLabels:
@@ -13,6 +14,7 @@ spec:
       labels:
         app: inventory-service
     spec:
+      # Espalha pods entre os nós disponíveis para balancear carga e resiliência.
       topologySpreadConstraints:
         - maxSkew: 1
           topologyKey: kubernetes.io/hostname
@@ -25,6 +27,7 @@ spec:
           image: inventory-service:local
           imagePullPolicy: IfNotPresent
           env:
+            # Combina configuração compartilhada (ConfigMap) com segredos sensíveis.
             - name: PORT
               value: "3001"
             - name: KAFKA_TOPIC
@@ -58,6 +61,7 @@ metadata:
   name: inventory-service
   namespace: study-lab
 spec:
+  # End-point interno consumido pelo ingress e por outros workloads do cluster.
   selector:
     app: inventory-service
   ports:

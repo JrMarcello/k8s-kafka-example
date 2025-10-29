@@ -1,3 +1,4 @@
+# Headless Service fornece DNS estável (mongo-0.mongo, etc.) para o StatefulSet.
 apiVersion: v1
 kind: Service
 metadata:
@@ -30,6 +31,7 @@ spec:
       containers:
         - name: mongo
           image: mongo:6.0
+          # Ativa replica set rs0 e expõe o Mongo em todas as interfaces do pod.
           args: ["--replSet", "rs0", "--bind_ip_all"]
           ports:
             - containerPort: 27017

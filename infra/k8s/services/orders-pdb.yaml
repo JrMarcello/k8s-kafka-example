@@ -4,6 +4,7 @@ metadata:
   name: orders-service-pdb
   namespace: study-lab
 spec:
+  # Mantém ao menos duas réplicas ativas durante drains ou atualizações planejadas.
   minAvailable: 2
   selector:
     matchLabels:

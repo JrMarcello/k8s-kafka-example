@@ -1,3 +1,4 @@
+# Service expõe o broker interno na porta 9092 para os pods do cluster.
 apiVersion: v1
 kind: Service
 metadata:
@@ -36,6 +37,7 @@ spec:
             - containerPort: 9093
               name: controller
           env:
+            # Configuração KRaft: broker e controller rodando na mesma instância.
             - name: KAFKA_CFG_PROCESS_ROLES
               value: broker,controller
             - name: KAFKA_CFG_NODE_ID

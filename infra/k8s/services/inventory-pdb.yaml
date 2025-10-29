@@ -4,6 +4,7 @@ metadata:
   name: inventory-service-pdb
   namespace: study-lab
 spec:
+  # Protege o serviço de ficar indisponível em manutenções controladas.
   minAvailable: 2
   selector:
     matchLabels:
