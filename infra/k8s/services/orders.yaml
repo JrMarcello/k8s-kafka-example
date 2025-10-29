@@ -49,6 +49,7 @@ spec:
             - containerPort: 3000
               name: http
           readinessProbe:
+            # Endpoint simples usado pelo Kubernetes para verificar se o pod está saudável.
             httpGet:
               path: /health
               port: 3000
@@ -66,4 +67,5 @@ spec:
     app: orders-service
   ports:
     - port: 80
+      # Direciona o tráfego para a porta HTTP exposta dentro do contêiner.
       targetPort: 3000

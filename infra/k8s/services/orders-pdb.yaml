@@ -7,5 +7,6 @@ spec:
   # Mantém ao menos duas réplicas ativas durante drains ou atualizações planejadas.
   minAvailable: 2
   selector:
+    # Aplica a política apenas aos pods do orders-service.
     matchLabels:
       app: orders-service

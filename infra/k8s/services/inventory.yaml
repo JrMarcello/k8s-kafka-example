@@ -49,6 +49,7 @@ spec:
             - containerPort: 3001
               name: http
           readinessProbe:
+            # Assim como no orders-service, expõe um check HTTP simples.
             httpGet:
               path: /health
               port: 3001
@@ -66,4 +67,5 @@ spec:
     app: inventory-service
   ports:
     - port: 80
+      # Encaminha para a porta onde o Express está escutando dentro do pod.
       targetPort: 3001

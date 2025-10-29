@@ -5,6 +5,7 @@ metadata:
   name: kafka
   namespace: study-lab
 spec:
+  # Seleciona os pods etiquetados como app=kafka para receber o tráfego.
   selector:
     app: kafka
   ports:
@@ -18,7 +19,9 @@ metadata:
   name: kafka
   namespace: study-lab
 spec:
+  # Usa o Service anterior como ponto estável para o StatefulSet.
   serviceName: kafka
+  # Apenas um broker é suficiente para o laboratório; ampliar aumenta tolerância a falhas.
   replicas: 1
   selector:
     matchLabels:
@@ -64,4 +67,5 @@ spec:
         accessModes: ["ReadWriteOnce"]
         resources:
           requests:
+            # Persistência mínima para logs, adequada a exercícios locais.
             storage: 128Mi

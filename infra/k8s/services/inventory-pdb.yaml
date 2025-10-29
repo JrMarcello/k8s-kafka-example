@@ -7,5 +7,6 @@ spec:
   # Protege o serviço de ficar indisponível em manutenções controladas.
   minAvailable: 2
   selector:
+    # Vincula o PDB apenas aos pods etiquetados como inventory-service.
     matchLabels:
       app: inventory-service

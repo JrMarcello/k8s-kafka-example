@@ -5,6 +5,7 @@ metadata:
   name: mongo
   namespace: study-lab
 spec:
+  # clusterIP None cria um Service headless para descoberta por hostname.
   clusterIP: None
   selector:
     app: mongo
@@ -18,7 +19,9 @@ metadata:
   name: mongo
   namespace: study-lab
 spec:
+  # Vincula o StatefulSet ao Service headless anterior.
   serviceName: mongo
+  # Três pods: um primário (mongo-0) e dois secundários (mongo-1, mongo-2).
   replicas: 3
   selector:
     matchLabels:
@@ -37,6 +40,7 @@ spec:
             - containerPort: 27017
               name: mongo
           readinessProbe:
+            # Só libera tráfego quando o servidor responde ao comando ping.
             exec:
               command: ["mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
             initialDelaySeconds: 5
@@ -51,4 +55,5 @@ spec:
         accessModes: ["ReadWriteOnce"]
         resources:
           requests:
+            # Espaço suficiente para dados de estudo; pode ser ampliado depois.
             storage: 128Mi
